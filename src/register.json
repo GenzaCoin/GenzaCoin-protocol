@@ -1,0 +1,17 @@
+{
+  "project": { "state": "stated", "value": "Genza" },
+  "domain": { "state": "stated", "url": "https://genza.fun" },
+  "chain": { "state": "stated", "value": "Solana", "cluster": "mainnet", "rpc": "https://solana-rpc.publicnode.com" },
+  "ca": { "state": "absent", "value": null },
+  "ticker": { "state": "unconfirmed", "value": "GNZA" },
+  "supply": { "state": "absent", "value": null },
+  "x": { "state": "absent", "url": null },
+  "github": { "state": "absent", "url": null },
+  "marketSource": {
+    "state": "stated",
+    "boostsUrl": "https://api.dexscreener.com/token-boosts/top/v1",
+    "tokenUrl": "https://api.dexscreener.com/tokens/v1/solana/"
+  },
+  "ownDexSource": { "state": "stated", "url": "https://api.dexscreener.com/latest/dex/tokens/" },
+  "ownPumpSource": { "state": "stated", "url": "https://frontend-api.pump.fun/coins/" }
+}

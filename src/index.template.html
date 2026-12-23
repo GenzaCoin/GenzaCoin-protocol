@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="{{themeColor}}">
+<title>Genza — Solana boost board</title>
+<meta name="description" content="Genza keeps a live board of Solana's most boosted tokens: price, daily move, volume and depth.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="./css/styles.css">
+<link rel="stylesheet" href="./css/motion.css">
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},1800)}})(document.documentElement)</script>
+<script src="./js/register.js" defer></script>
+<script src="./js/market.js" defer></script>
+<script src="./js/app.js" defer></script>
+<script src="./js/motion.js" defer></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-row page-x">
+    <nav class="capsule" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Genza, back to top">
+        <img src="./assets/genza-mark.png" alt="Genza logo" width="28" height="28">
+        <span>GENZA</span>
+      </a>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="links">
+        <a href="#board">Board</a><a href="#engine">Engine</a><a href="#token">Token</a><a href="#notes">Notes</a>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Show navigation">
+        <svg class="open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </nav>
+    <div class="socials">{{socials}}</div>
+  </div>
+  <div class="page-x">
+    <div class="menu glass" id="menu" hidden>
+      <a href="#board">Board</a><a href="#engine">Engine</a><a href="#token">Token</a><a href="#notes">Notes</a>
+    </div>
+    {{caSlot}}
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="floor" aria-hidden="true"><i data-depth="4"></i><i data-depth="9"></i></div>
+    <div class="stage" aria-hidden="true">
+      <div class="ring ring-a" data-depth="10"></div>
+      <div class="ring ring-b" data-depth="18"></div>
+      <div class="pedestal base" data-depth="6"></div>
+      <div class="pedestal top" data-depth="8"></div>
+      <img class="hero-mark" data-depth="30" src="./assets/genza-mark-lg.png" alt="" width="640" height="650">
+      <svg class="mark-draw" data-depth="30" viewBox="{{markBox}}" fill="none"><path d="{{markPath}}" pathLength="1"/></svg>
+    </div>
+    <div class="hero-body page-x">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Loud tokens,<br>one quiet <span>screen.</span></h1>
+          <p>Genza tracks which Solana projects are spending to be noticed, then lines up their numbers side by side.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#board">Open live board <span aria-hidden="true">→</span></a>
+            <a class="btn btn-glass" href="#engine">Under the hood</a>
+          </div>
+        </div>
+        <aside class="panel glass" aria-label="Board summary">
+          <div class="panel-row"><span class="eyebrow">Listed</span><b id="sum-count">—</b></div>
+          <div class="panel-row"><span class="eyebrow">Best mover</span><b id="sum-best">—</b></div>
+          <div class="panel-row"><span class="eyebrow">Chain</span><b>{{chain}}</b></div>
+        </aside>
+      </div>
+      <ol class="steps-line">
+        <li><em>01</em><span>Scan boosts</span><i></i></li>
+        <li><em>02</em><span>Keep Solana</span><i></i></li>
+        <li><em>03</em><span>Rank ten</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Live price ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<div class="bands">
+    <div class="band"><div class="run"><span class="run-set"><span>Loud boosts</span><span>Solana mints</span><span>Live pairs</span><span>Ten rows</span><span>One screen</span></span><span class="run-set" aria-hidden="true"><span>Loud boosts</span><span>Solana mints</span><span>Live pairs</span><span>Ten rows</span><span>One screen</span></span></div></div>
+    <div class="band reverse"><div class="run"><span class="run-set"><span>Price</span><span>Daily swing</span><span>Turnover</span><span>Pool depth</span><span>Paid attention</span></span><span class="run-set" aria-hidden="true"><span>Price</span><span>Daily swing</span><span>Turnover</span><span>Pool depth</span><span>Paid attention</span></span></div></div>
+  </div>
+
+  <section class="stats page-x" aria-label="Totals from the live board">
+    <ul class="stat-grid">
+      <li class="tile stat spot" data-reveal data-delay="0"><b id="stat-rows">—</b><span>Rows on screen</span></li>
+      <li class="tile stat spot" data-reveal data-delay="90"><b id="stat-volume">—</b><span>Daily volume, summed</span></li>
+      <li class="tile stat spot" data-reveal data-delay="180"><b id="stat-liquidity">—</b><span>Pool depth, summed</span></li>
+      <li class="tile stat spot" data-reveal data-delay="270"><b id="stat-up">—</b><span>Rising over a day</span></li>
+    </ul>
+  </section>
+
+  <section class="section page-x features" id="features">
+    <div class="narrow" data-reveal>
+      <p class="accent">What you get</p>
+      <h2>Eight things the screen does.</h2>
+    </div>
+    <ul class="feature-grid">
+        <li class="tile tilt spot" data-reveal data-delay="0"><svg class="icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="soft" d="M6 34h28"/><path d="M11 34V22M20 34V8M29 34V16"/></svg><h3>Boost order</h3><p>Rows follow the size of each paid boost, biggest first.</p></li>
+        <li class="tile tilt spot" data-reveal data-delay="90"><svg class="icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="soft" cx="20" cy="20" r="14"/><path d="M24 15c-1-2-8-3-8 1.500s8 3 8 7-7 4-8 2M20 10v3M20 27v3"/></svg><h3>Spot price</h3><p>A dollar quote taken from the busiest pool of each mint.</p></li>
+        <li class="tile tilt spot" data-reveal data-delay="180"><svg class="icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="soft" d="M6 20h28"/><path d="M8 28l8-10 6 6 10-14M25 10h7v7"/></svg><h3>Daily swing</h3><p>Arrows show direction, so colour never has to carry the message.</p></li>
+        <li class="tile tilt spot" data-reveal data-delay="270"><svg class="icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="soft" d="M32 14a13 13 0 0 0-23-1"/><path d="M8 26a13 13 0 0 0 23 1M9 6v8h8M31 34v-8h-8"/></svg><h3>Turnover</h3><p>Dollar volume over the trailing day, summed by the exchange feed.</p></li>
+        <li class="tile tilt spot" data-reveal data-delay="0"><svg class="icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="soft" d="M6 13c5-4 9 4 14 0s9 4 14 0"/><path d="M6 21c5-4 9 4 14 0s9 4 14 0M6 29c5-4 9 4 14 0s9 4 14 0"/></svg><h3>Pool depth</h3><p>Liquidity behind the pair, a hint at how far one order could move it.</p></li>
+        <li class="tile tilt spot" data-reveal data-delay="90"><svg class="icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="soft" cx="20" cy="20" r="14"/><path d="M20 11v9l6 4"/></svg><h3>Minute pulse</h3><p>The list reloads by itself; leave it open and watch it shift.</p></li>
+        <li class="tile tilt spot" data-reveal data-delay="180"><svg class="icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="soft" d="M6 31h28"/><rect x="8" y="10" width="24" height="17" rx="3"/><path d="M17 15v7M23 15v7"/></svg><h3>Quiet tabs</h3><p>Switch away and requests stop. Come back and they resume at once.</p></li>
+        <li class="tile tilt spot" data-reveal data-delay="270"><svg class="icon" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="soft" d="M20 5l13 5v9c0 8-6 13-13 16"/><path d="M20 35C13 32 7 27 7 19v-9l13-5M14 20h12"/></svg><h3>Held figures</h3><p>If the feed drops, the last good numbers stay up and are marked.</p></li>
+    </ul>
+  </section>
+
+  <section class="section page-x" id="board">
+    <div class="board-head" data-reveal>
+      <div>
+        <p class="accent">Market board</p>
+        <h2>Who's paying<br>for <span>eyeballs?</span></h2>
+      </div>
+      <div class="board-side">
+        <p>Ordered by DexScreener boost totals. A boost is bought advertising, so read this as noise level rather than quality.</p>
+        <p class="pill" role="status"><span class="dot"></span><span id="status">Connecting</span></p>
+      </div>
+    </div>
+    <div class="board" data-reveal>
+      <div class="board-labels" aria-hidden="true"><span>#</span><span>Token</span><span>Price</span><span>24h</span><span>Volume</span><span>Liquidity</span></div>
+      <ol id="rows"></ol>
+    </div>
+    <p class="note" id="board-note" aria-live="polite">Refreshes each minute while this tab stays open.</p>
+  </section>
+
+  <section class="section section-tight page-x" id="mark">
+    <div class="split">
+      <div class="col-4" data-reveal>
+        <p class="accent">The mark</p>
+        <h2>One letter,<br>two notches.</h2>
+        <p class="lead">A blocky G with rounded inner corners. It reads at favicon size and stays crisp inside wide banners.</p>
+        <dl>
+          <div><dt>Field</dt><dd>Signal blue</dd></div>
+          <div><dt>Glyph</dt><dd>Soft white</dd></div>
+          <div><dt>Network</dt><dd>{{chain}} {{cluster}}</dd></div>
+          <div><dt>Home</dt><dd>{{domainHandle}}</dd></div>
+        </dl>
+      </div>
+      <figure class="col-8 spot" data-reveal data-delay="120">
+        <img src="./assets/genza-logo.png" alt="The white Genza G" width="2000" height="2000" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section engine" id="engine">
+    <div class="page-x">
+      <div class="narrow" data-reveal>
+        <p class="accent">Engine room</p>
+        <h2>Raw feed in, tidy rows out.</h2>
+      </div>
+      <div class="steps">
+        <div class="rail" aria-hidden="true"><i></i></div>
+        <ol>
+        <li class="step" data-reveal data-delay="0"><em>01</em><div class="tile spot"><b>Pull</b><span>DexScreener's boost leaderboard arrives first.</span></div></li>
+        <li class="step" data-reveal data-delay="90"><em>02</em><div class="tile spot"><b>Filter</b><span>Other networks drop out. Only Solana survives.</span></div></li>
+        <li class="step" data-reveal data-delay="180"><em>03</em><div class="tile spot"><b>Rank</b><span>Biggest spenders rise, ten make the cut, and each one gains price and depth.</span></div></li>
+        <li class="step" data-reveal data-delay="270"><em>04</em><div class="tile spot"><b>Repeat</b><span>Sixty seconds later, everything runs again.</span></div></li>
+        </ol>
+      </div>
+      <p class="note">Hidden tabs stop polling. Returning triggers an instant refresh.</p>
+    </div>
+  </section>
+
+  <section class="section page-x token" id="token">
+    <svg class="swoosh" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true" data-drift="60"><path data-draw pathLength="1" d="M40 220C0 150 150 55 340 30S600 60 565 145 390 285 190 282"/></svg>
+    <div class="split">
+      <div class="col-6 token-card glass" data-reveal>
+        <span class="edge orbit" aria-hidden="true"><i></i></span>
+        <p class="accent">The token</p>
+        <h2>One address, out in the open.</h2>
+        <p class="lead">Copy it from here or from the bar up top. The market button wakes once an address is published.</p>
+        {{caBand}}
+        <div class="actions">{{trade}}</div>
+      </div>
+      <div class="col-6 community" data-reveal data-delay="120">
+        {{community}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-x" id="notes">
+    <div class="split">
+      <div class="col-4" data-reveal>
+        <p class="accent">Fine print</p>
+        <h2>Short answers.</h2>
+        <a class="underline" href="#board">Jump back to rows →</a>
+      </div>
+      <div class="col-8 faq" data-reveal data-delay="100">
+        <div class="qa open"><h3><button type="button" aria-expanded="true" aria-controls="a1">Where do these figures originate?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="a" id="a1"><div><p>DexScreener's public endpoints, fetched straight from your browser. Genza stores nothing about you.</p></div></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a2">Why is Genza pinned above everyone?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="a" id="a2"><div><p>This is our own site, so our token holds slot one. It is never ranked by boost spend.</p></div></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a3">Which contract address is genuine?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="a" id="a3"><div><p>Solely the one in the bar up top. While it reads pending, treat any "Genza" mint elsewhere as an imitation.</p></div></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a4">Is a high slot a recommendation?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="a" id="a4"><div><p>Not at all. Position only measures advertising money. Many boosted coins collapse; do your own digging.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="page-x">
+      <div class="card glass spot" data-reveal>
+        <span class="edge orbit" aria-hidden="true"><i></i></span>
+        <p class="accent">Before you scroll off</p>
+        <h2>Check numbers first. <span>Decide slowly.</span></h2>
+        <div class="actions">
+          <a class="btn btn-solid" href="#board">Read today's rows <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="disclaimer">Informational only. Genza offers no investment, legal or tax guidance, and memecoins can lose everything.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="page-x">
+    <div class="footer-grid">
+      <div>
+        <svg class="trail" viewBox="0 0 32 32" aria-hidden="true"><path class="trail-base" d="{{markPath}}"/><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".6"/></filter><path class="trail-glow" d="{{markPath}}" pathLength="100" filter="url(#glow)"/><path class="trail-run" d="{{markPath}}" pathLength="100"/></svg>
+        <p class="wordmark">GENZA</p>
+        <p class="muted">A live lens on Solana's paid spotlight.</p>
+      </div>
+      <div class="footer-cols">
+        <div><p class="eyebrow">Page</p><a href="#top">Top</a><a href="#features">Features</a><a href="#board">Board</a></div>
+        <div><p class="eyebrow">Learn</p><a href="#engine">Engine</a><a href="#mark">Mark</a><a href="#notes">Notes</a></div>
+        <div><p class="eyebrow">Source</p><a href="https://dexscreener.com/solana" target="_blank" rel="noreferrer">DexScreener ↗</a></div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p><span class="eyebrow">Contract</span> <span class="mono">{{caFooter}}</span></p>
+      <p class="mono muted">{{domainHandle}}</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

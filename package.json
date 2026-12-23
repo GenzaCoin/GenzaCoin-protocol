@@ -1,0 +1,16 @@
+{
+  "name": "genza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Genza — a Solana market board at genza.fun",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "@primer/octicons": "^19.44.0",
+    "sharp": "^0.35.6"
+  }
+}

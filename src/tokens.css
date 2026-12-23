@@ -1,0 +1,22 @@
+/*
+  Genza palette. Every literal was sampled from a supplied image; this is the only file that holds hex.
+  brand  : brand/LOGO GENZA PNG.png, logo field (88.1% of pixels)
+  mark   : brand/LOGO GENZA PNG...png, dominant opaque glyph colour
+  abyss  : reference/GENZA 1-6, darkest 0.1% of luminance
+  deep   : reference/GENZA 1-6, darkest 1% of luminance
+  royal  : reference/GENZA 1-6, second largest colour bin
+  mid    : reference/GENZA 1-6, largest colour bin
+  lift   : reference/GENZA 1-6, fourth colour bin
+  ice    : reference/GENZA 1-6, brightest 5% (ring glow)
+*/
+:root {
+  --brand: #1F6BFD;
+  --mark: #FAFAFC;
+  --abyss: #0125B7;
+  --deep: #032DBF;
+  --royal: #013AD8;
+  --mid: #0257FB;
+  --lift: #0666FD;
+  --ice: #E8F2FE;
+  --color-accent: var(--ice);
+}

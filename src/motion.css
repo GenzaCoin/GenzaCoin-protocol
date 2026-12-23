@@ -1,0 +1,148 @@
+/* Motion tokens and every depth or movement layer added on top of the base styles. Colours come from tokens.css. */
+:root {
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --dur-quick: .18s;
+  --dur-base: .35s;
+  --dur-slow: .7s;
+  --stagger: 70ms;
+}
+
+/* ---------- off-screen sections hold still ---------- */
+.off, .off *, .off *::before, .off *::after { animation-play-state: paused !important; }
+
+/* ---------- intro: under 1.6s, nothing covers the page, any input ends it ---------- */
+.intro h1:not(.is-split) { opacity: 0; }
+.intro h1 .word { animation: word-in var(--dur-slow) var(--ease-out) both; animation-delay: calc(.12s + var(--i) * var(--stagger)); }
+.intro .hero-copy p { animation: word-in var(--dur-slow) var(--ease-out) .5s both; }
+.intro .hero-copy .actions { animation: word-in var(--dur-slow) var(--ease-out) .65s both; }
+.intro .panel { animation: word-in var(--dur-slow) var(--ease-out) .8s both; }
+.intro .hero .mesh { animation: settle 1.3s var(--ease-out) both; }
+.intro .hero-mark { animation: mark-in .8s var(--ease-spring) .35s both; }
+.intro .mark-draw path { animation: mark-draw 1.2s var(--ease-out) both; }
+.mark-draw { overflow: visible; pointer-events: none; }
+.mark-draw path { stroke: var(--ice); stroke-width: .35; stroke-dasharray: 1; opacity: 0; }
+@keyframes word-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { opacity: .3; transform: scale(1.14); } to { opacity: 1; transform: none; } }
+@keyframes mark-in { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes mark-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* section titles, word by word */
+.word { display: inline-block; }
+h2 .word { opacity: 0; transform: translateY(.5em); transition: opacity var(--dur-base) ease, transform var(--dur-slow) var(--ease-spring); transition-delay: calc(var(--i) * var(--stagger)); }
+h2.in .word { opacity: 1; transform: none; }
+
+/* ---------- hero depth ---------- */
+#field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.floor { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+.floor i { position: absolute; left: -30%; width: 160%; aspect-ratio: 5 / 1; border-radius: 50%; border-top: 2px solid color-mix(in srgb, var(--ice) 26%, transparent); background: linear-gradient(color-mix(in srgb, var(--lift) 45%, transparent), transparent 45%); }
+.floor i:first-child { bottom: -6%; }
+.floor i:last-child { bottom: -20%; left: -10%; opacity: .7; }
+.pedestal.top { width: 190px; height: 38px; left: calc(50% - 95px); top: 205px; box-shadow: 0 10px 0 -2px var(--brand), 0 0 34px color-mix(in srgb, var(--ice) 55%, transparent); }
+@media (min-width: 1024px) { .pedestal.top { width: 270px; height: 54px; left: 125px; top: 304px; } }
+.ring-a::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 3px solid var(--ice); clip-path: inset(0 0 55% 55%); animation: glint 4.5s ease-in-out infinite; }
+@keyframes glint { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+
+/* ---------- cursor glow (fine pointers only, switched on by script) ---------- */
+.cursor-glow { position: fixed; left: -180px; top: -180px; width: 360px; height: 360px; z-index: 40; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity var(--dur-base);
+  background: radial-gradient(circle, color-mix(in srgb, var(--ice) 20%, transparent), transparent 65%); }
+.cursor-glow.on { opacity: 1; }
+
+/* ---------- animated borders ---------- */
+.edge { position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; overflow: hidden; pointer-events: none;
+  -webkit-mask: linear-gradient(var(--mark) 0 0) content-box, linear-gradient(var(--mark) 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.edge i { position: absolute; }
+.edge.sweep i { top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(90deg, transparent, var(--ice), transparent); animation: sweep 4.5s linear infinite; }
+.edge.orbit i { left: 50%; top: 50%; width: 180%; aspect-ratio: 1; background: conic-gradient(transparent 0 68%, var(--ice) 86%, transparent); animation: orbit 7s linear infinite; }
+@keyframes sweep { from { transform: translateX(-110%); } to { transform: translateX(300%); } }
+@keyframes orbit { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* ---------- marquee bands, opposite directions ---------- */
+.bands { padding: 28px 0; overflow: hidden; }
+.band { overflow: hidden; white-space: nowrap; border-block: 1px solid var(--line); }
+.band + .band { border-top: 0; }
+.run { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.band.reverse .run { animation-direction: reverse; animation-duration: 42s; }
+.run-set { display: flex; }
+.run-set span { display: inline-flex; align-items: center; gap: 28px; padding: 12px 0 12px 28px; font: 800 22px/1.2 var(--display); text-transform: uppercase; color: var(--soft); }
+.run-set span::after { content: ""; width: 10px; height: 10px; rotate: 45deg; background: var(--ice); }
+.band.reverse .run-set span { color: var(--mark); }
+@media (min-width: 640px) { .run-set span { font-size: 34px; } }
+
+/* ---------- tiles, stats, features ---------- */
+.tile { position: relative; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--mark) 13%, transparent), color-mix(in srgb, var(--mark) 4%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--mark) 30%, transparent), 0 24px 48px -30px var(--abyss); }
+.stats { padding-top: 56px; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; }
+.stat { padding: 20px 16px; display: grid; gap: 6px; }
+.stat b { font: 800 26px/1.2 var(--display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; border-radius: 8px; justify-self: start; }
+.stat span { font: 400 11px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.features { position: relative; }
+.feature-grid { display: grid; gap: 14px; margin-top: 48px; list-style: none; }
+.tilt { padding: 24px; will-change: auto; transition: border-color var(--dur-base); }
+.tilt h3 { margin-top: 20px; font: 800 19px/1.3 var(--display); }
+.tilt p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--soft); }
+.icon { color: var(--mark); transition: transform var(--dur-base) var(--ease-spring); }
+.icon .soft { stroke: color-mix(in srgb, var(--ice) 45%, transparent); }
+@media (min-width: 640px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat b { font-size: 34px; } }
+@media (min-width: 1024px) { .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .feature-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- how it works: rail that fills with scroll ---------- */
+.steps { position: relative; margin-top: 56px; }
+.steps ol { display: grid; gap: 20px; list-style: none; }
+.rail { position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: var(--line); }
+.rail i { display: block; width: 100%; height: 100%; background: var(--ice); box-shadow: 0 0 12px var(--ice); transform-origin: 0 0; transform: scaleY(0); }
+.step { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; align-items: start; }
+.step em { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--deep); font: 500 12px var(--mono); font-style: normal; transition: background-color var(--dur-base), color var(--dur-base), transform var(--dur-base) var(--ease-spring); }
+.step.lit em { background: var(--mark); color: var(--royal); transform: scale(1.14); }
+.step .tile { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px; }
+.step b { font: 800 22px var(--display); }
+.step span { font-size: 14px; line-height: 1.625; color: var(--soft); }
+@media (min-width: 1024px) {
+  .steps ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .step { grid-template-columns: minmax(0, 1fr); grid-template-rows: 36px 1fr; }
+  .rail { left: 18px; right: calc((100% - 60px) / 4 - 18px); top: 17px; bottom: auto; width: auto; height: 2px; }
+  .rail i { transform: scaleX(0); }
+}
+
+/* ---------- token and community ---------- */
+.token { position: relative; isolation: isolate; overflow: hidden; }
+.swoosh { position: absolute; inset: 8% -5% auto; width: 110%; height: auto; z-index: -1; }
+.swoosh path { stroke: color-mix(in srgb, var(--ice) 40%, transparent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.token .split { gap: 20px; }
+.token-card { padding: 28px; border-radius: 24px; min-width: 0; }
+.token-card .ca { margin-top: 28px; }
+.token-card .actions { margin-top: 20px; }
+.btn-off { border-color: var(--line); background: var(--wash); color: var(--soft); cursor: not-allowed; }
+.btn-off:hover, .btn-off:active { transform: none; }
+.community { display: grid; gap: 16px; align-content: center; min-width: 0; }
+.community-card { display: flex; align-items: center; gap: 18px; min-height: 108px; padding: 22px; }
+.community-icon { display: grid; place-items: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; border: 1px solid var(--line); background: var(--deep); }
+.community-icon svg { width: 26px; height: 26px; transition: transform var(--dur-base) var(--ease-spring); }
+.community-text { display: grid; min-width: 0; }
+.community-text b { font: 800 19px var(--display); }
+.community-text span { color: var(--soft); font-size: 14.5px; overflow-wrap: anywhere; }
+.community-card[aria-disabled="true"] { border-style: dashed; }
+@media (min-width: 640px) { .token-card { padding: 40px; } }
+@media (min-width: 1024px) { .col-6 { grid-column: span 6; } }
+
+/* ---------- micro-interactions ---------- */
+.ca { position: relative; }
+.ca.copied .ca-hint { animation: pop .4s var(--ease-spring); }
+@keyframes pop { from { transform: scale(.6); } to { transform: none; } }
+.btn:not(.btn-off):active { transform: scale(.96); transition-duration: var(--dur-quick); }
+.social svg { transition: transform var(--dur-base) var(--ease-spring); }
+@media (hover: hover) {
+  a.social:hover svg, a.community-card:hover .community-icon svg { transform: rotate(-10deg) scale(1.18); }
+  .tilt:hover .icon { transform: translateY(-4px) rotate(-6deg) scale(1.12); }
+  .tilt:hover { border-color: color-mix(in srgb, var(--mark) 45%, transparent); }
+}
+
+/* ---------- zero motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #field, .cursor-glow, .mark-draw, .edge i { display: none; }
+  h2 .word { opacity: 1; transform: none; }
+  .rail i { transform: none !important; }
+  .swoosh path { stroke-dashoffset: 0 !important; }
+  .step em { transform: none !important; }
+}
